@@ -1,6 +1,6 @@
 // DJ filter DSP; all state is private to the audio role.
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace opxy { namespace extensions { namespace master_dj_filter {
 const u32 block_frames = 64;
 const u32 ramp_frames = 882; // 20 ms at 44.1 kHz.

@@ -13,13 +13,13 @@ static void require(bool ok, const char *why) {
 }
 int main() {
     i32 l[64], r[64], parameters[8] = {0x40000000};
-    filter.reset();
-    filter.prepare(parameters);
+    processor.reset();
+    processor.prepare(parameters);
     for (u32 i = 0; i < 64; ++i) {
         l[i] = static_cast<i32>(i * 19876) - 1234567;
         r[i] = -l[i];
     }
-    filter.process(l, r);
+    processor.process(l, r);
     for (u32 i = 0; i < 64; ++i)
         require(l[i] == static_cast<i32>(i * 19876) - 1234567 && r[i] == -l[i], "exact neutral");
     DisplayState state = {};
@@ -29,12 +29,12 @@ int main() {
     display_reset(state);
     for (u32 sweep = 0; sweep < 1024; ++sweep) {
         parameters[0] = static_cast<i32>(sweep << 21);
-        filter.prepare(parameters);
+        processor.prepare(parameters);
         for (u32 i = 0; i < 64; ++i) {
             l[i] = static_cast<i32>(std::sin(i * .21) * 0x10000000);
             r[i] = 0;
         }
-        filter.process(l, r);
+        processor.process(l, r);
         for (u32 i = 0; i < 64; ++i)
             require(r[i] == 0, "stereo independence");
         input.slots[0] = parameters[0];
