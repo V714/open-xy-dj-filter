@@ -1,5 +1,5 @@
 #include "master_filter.hpp"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 using namespace opxy;
 namespace opxy { namespace extensions { namespace master_dj_filter {
 namespace {
