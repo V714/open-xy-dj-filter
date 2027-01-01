@@ -1,0 +1,1 @@
+Open MIX > M2. Hold Shift and press M2. Choose DJ Filter with the left knob and click to confirm. Turn knob 1 left for low-pass or right for high-pass. Click it to reset to neutral. Choose Original EQ to switch back.
